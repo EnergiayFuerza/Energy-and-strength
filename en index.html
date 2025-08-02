@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Energy and Strength</title>
+  <style>
+    :root {
+      --background: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);
+      --text-color: white;
+      --description-color: #dddddd;
+      --box-bg: rgba(255, 255, 255, 0.05);
+      --shadow: rgba(0, 0, 0, 0.5);
+      --link-color: #00ffcc;
+      --link-hover: #ffffff;
+      --music-bg: #00ffcc;
+      --music-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: linear-gradient(to bottom right, #0a0f13, #141c25, #1f2c37);
+        --text-color: white;
+        --description-color: #cccccc;
+        --box-bg: rgba(255, 255, 255, 0.05);
+        --shadow: rgba(0, 0, 0, 0.5);
+        --link-color: #00ffcc;
+        --link-hover: #ffffff;
+        --music-bg: #00ffcc;
+        --music-color: #000;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--background);
+      color: var(--text-color);
+      text-align: center;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    header {
+      padding: 40px 20px;
+    }
+
+    header img {
+      width: 180px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin: 10px 0;
+    }
+
+    p.description {
+      font-size: 1.2em;
+      color: var(--description-color);
+      margin-bottom: 50px;
+    }
+
+    section.box {
+      background-color: var(--box-bg);
+      padding: 40px 20px;
+      margin: 0 auto 40px;
+      max-width: 800px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px var(--shadow);
+    }
+
+    .box img {
+      max-width: 200px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px var(--shadow);
+    }
+
+    a.link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--link-color);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    a.link:hover {
+      color: var(--link-hover);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #aaaaaa;
+    }
+
+    /* Music */
+    #player { display: none; }
+
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      font-size: 1em;
+      background: var(--music-bg);
+      color: var(--music-color);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,255,204,0.5);
+      transition: background 0.3s ease;
+    }
+
+    #music-btn:hover {
+      background: #00ddb3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="energia-fuerza.png" alt="Energy and Strength Logo">
+    <h1>Energy and Strength</h1>
+    <p class="description">Energy that resolves. Strength that protects.</p>
+  </header>
+
+  <!-- What we offer -->
+  <section class="box">
+    <h2>What do we offer?</h2>
+    <p>
+      At <strong>Energy and Strength</strong>, we provide essential products for your home, office, or personal projects.
+      Our catalog combines functionality, affordability, and style.
+    </p>
+    <ul style="text-align: left; max-width: 600px; margin: auto; margin-top: 20px;">
+      <li>🔌 <strong>Power extensions</strong>: reliable, safe, and available in various lengths.</li>
+      <li>💡 <strong>Desk lamps</strong>: ideal for brightening up your workspace or cozy corners with style.</li>
+      <li>🏮 <strong>Ceiling lamps</strong>: decorative and practical for indoor settings.</li>
+      <li>🧰 <strong>Cables</strong>: durable and adaptable for multiple electrical needs.</li>
+    </ul>
+    <p style="margin-top: 20px; font-style: italic; color: var(--description-color);">
+      This site is for informational purposes only. We do not offer online sales.
+    </p>
+  </section>
+
+  <!-- Dedication section -->
+  <section class="box">
+    <p>
+      With deep gratitude, we honor the <strong>Dr. Carlos Federico Mora National Experimental Institute of Basic Education</strong>,
+      builder of minds and hearts, for instilling in us knowledge, values, and tools that will flourish throughout our lives.
+    </p>
+    <img src="instituto.png" alt="Institute Logo">
+    <br>
+    <a class="link" href="https://www.facebook.com/p/Instituto-Experimental-Carlos-Federico-Mora-100070146843165/?locale=es_LA" target="_blank">
+      Visit the Institute's official page
+    </a>
+  </section>
+
+  <footer>
+    &copy; 2025 Energy and Strength. All rights reserved.
+  </footer>
+
+  <!-- Music Button -->
+  <button id="music-btn" onclick="startMusic()">▶️ Start Music</button>
+  <div id="player"></div>
+
+  <script>
+    let player;
+    let musicStarted = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: 'N_yuPf1ITjE',
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: 'N_yuPf1ITjE',
+          controls: 0,
+          modestbranding: 1
+        },
+        events: {
+          'onReady': (event) => event.target.playVideo()
+        }
+      });
+    }
+
+    function startMusic() {
+      if (musicStarted) return;
+      musicStarted = true;
+      document.getElementById('music-btn').disabled = true;
+
+      if (!window.YT) {
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.body.appendChild(tag);
+      } else {
+        onYouTubeIframeAPIReady();
+      }
+    }
+  </script>
+
+</body>
+</html>
